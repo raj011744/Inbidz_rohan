@@ -1,0 +1,39 @@
+@import "tailwindcss";
+
+@theme {
+  --color-obsidian: #0b0a09;
+  --color-basalt: #171513;
+  --color-seam: #35302a;
+  --color-ivory: #ece4d6;
+  --color-stone: #aba193;
+  --color-turquoise: #6fb0aa;
+  --color-copper: #cf8757;
+  --font-sans: var(--font-body);
+  --font-serif: var(--font-display);
+  --font-title: var(--font-titling);
+  --ease-heavy: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@layer base {
+  html { background: var(--color-obsidian); color: var(--color-ivory); color-scheme: dark; scrollbar-color: var(--color-seam) var(--color-obsidian); }
+  body { font-family: var(--font-sans); font-size: 1.0625rem; line-height: 1.6; font-variant-numeric: tabular-nums; accent-color: var(--color-copper); caret-color: var(--color-copper); }
+  ::selection { background: var(--color-copper); color: var(--color-obsidian); }
+  :focus-visible { outline: 2px solid var(--color-turquoise); outline-offset: 3px; }
+  h1, h2, h3 { font-family: var(--font-serif); font-weight: 400; line-height: 1.08; text-wrap: balance; letter-spacing: -0.01em; }
+  button:not(:disabled), select, summary { cursor: pointer; }
+}
+
+@layer components {
+  .btn { @apply inline-flex min-h-12 items-center justify-center gap-2 border border-ivory/35 px-6 py-3 text-center text-base leading-tight text-ivory transition-colors duration-300; }
+  .btn:hover:not(:disabled) { @apply border-copper text-copper; }
+  .btn:disabled { @apply opacity-40; }
+  .btn-solid { @apply border-ivory bg-ivory text-obsidian; }
+  .btn-solid:hover:not(:disabled) { @apply border-copper bg-copper text-obsidian; }
+  .link { @apply underline decoration-copper decoration-1 underline-offset-[6px] transition-colors hover:text-copper; }
+  .field { @apply w-full border border-seam bg-basalt px-4 py-3 text-ivory transition-colors placeholder:text-stone hover:border-stone aria-[invalid=true]:border-copper; }
+  .seg { @apply min-h-11 flex-1 border disabled:opacity-40 border-seam px-3 py-2 text-[0.95rem] leading-tight text-stone transition-colors hover:text-ivory aria-pressed:border-ivory aria-pressed:bg-ivory aria-pressed:text-obsidian; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+}
