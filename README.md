@@ -15,8 +15,6 @@ the gallery's one wall takes exactly the size you enter. Sizes now are estimates
 transparent cut-out (`cutout`). `wallArt` in the same file is the four pieces on the homepage wall
 (3:2 images in `public/artworks/walk`).
 
-Every Enquire button opens a WhatsApp chat with the number in `src/lib/enquiry.ts`.
-
 ## Hidden for now
 
 - Design your canvas: set `showDesigner` to `true` in `src/lib/features.ts`.
@@ -28,5 +26,5 @@ Every Enquire button opens a WhatsApp chat with the number in `src/lib/enquiry.t
 
 ## Enquiries
 
-The commission form opens a WhatsApp chat with Inbidz, with the enquiry already written. The visitor presses send, and can
-attach images there. Change the number in `WHATSAPP_NUMBER` in `src/lib/enquiry.ts`. The site has no server code or storage.
+There is no form. Every Enquire button opens a WhatsApp chat with Inbidz with a default message, and the visitor presses send.
+The number and the message are in `src/lib/enquiry.ts`. The site has no server code or storage.

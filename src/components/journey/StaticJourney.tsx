@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { EnquireLink } from "../EnquireLink";
 import { wallArt } from "@/data/artworks";
 import { showDesigner } from "@/lib/features";
 
@@ -34,7 +35,7 @@ export function StaticJourney() {
       </figure>
       <div className="mt-10 flex flex-wrap gap-3">
         <Link href="/gallery" className="btn btn-solid">Enter the gallery</Link>
-        <Link href="/commission" className="btn">Commission a work</Link>
+        <EnquireLink className="btn" />
         {showDesigner && <Link href="/design" className="btn">Design your canvas</Link>}
       </div>
     </section>

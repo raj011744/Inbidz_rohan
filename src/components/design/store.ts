@@ -150,6 +150,6 @@ export function describe(s: Design) {
       : s.panels.slice(0, 6).map((p, i) => `Panel ${i + 1}: ${size(p.w, p.h)}, ${label(p.source)}`)),
     ...(s.layout === "mounted" && s.panels.length > 6 ? [`and ${s.panels.length - 6} more panels`] : []),
   ];
-  return { dimensions: `Wall ${size(s.wallW, s.wallH)}`, summary: lines.join("\n") };
+  return lines.join("\n");
 }
 

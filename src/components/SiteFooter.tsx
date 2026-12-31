@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { showDesigner } from "@/lib/features";
+import { EnquireLink } from "./EnquireLink";
 import { LogoMark } from "./Logo";
 
 export function SiteFooter() {
@@ -16,7 +17,7 @@ export function SiteFooter() {
         <nav aria-label="Footer" className="flex flex-wrap gap-x-8 gap-y-3">
           <Link className="link" href="/gallery">Gallery</Link>
           {showDesigner && <Link className="link" href="/design">Design your canvas</Link>}
-          <Link className="link" href="/commission">Commission</Link>
+          <EnquireLink className="link" />
         </nav>
       </div>
       <div className="mt-12 flex items-center gap-4 border-t border-seam pt-6">

@@ -3,17 +3,18 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { showDesigner } from "@/lib/features";
+import { EnquireLink } from "./EnquireLink";
 import { LogoMark } from "./Logo";
 
 const links = [
   { href: "/gallery", label: "Gallery" },
   ...(showDesigner ? [{ href: "/design", label: "Design your canvas" }] : []),
-  { href: "/commission", label: "Commission" },
 ];
 
 export function SiteHeader() {
   const path = usePathname();
-  const items = links.map((l) => (
+  const items = [
+    ...links.map((l) => (
     <Link
       key={l.href}
       href={l.href}
@@ -22,7 +23,9 @@ export function SiteHeader() {
     >
       {l.label}
     </Link>
-  ));
+    )),
+    <EnquireLink key="enquire" className="py-2 transition-colors hover:text-copper">Enquire</EnquireLink>,
+  ];
   return (
     <header className="fixed inset-x-0 top-0 z-40 flex h-16 items-center justify-between bg-obsidian px-5 md:px-10">
       <Link href="/" className="flex items-center gap-3 font-title text-lg tracking-wide">

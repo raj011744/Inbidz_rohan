@@ -5,11 +5,11 @@ import { artworks, sizeText } from "@/data/artworks";
 import { showDesigner } from "@/lib/features";
 
 const practice = [
-  { name: "Paintings on demand", detail: "Oil, acrylic, neon and more, on different surfaces", category: "Custom paintings" },
-  { name: "Murals", detail: "Architectural walls and commercial spaces", category: "Wall murals" },
-  { name: "3D relief", detail: "Work that stands out from the wall", category: "3D relief" },
-  { name: "Sculpture", detail: "POP, fibre and thermocol", category: "Sculptures" },
-  { name: "Installations", detail: "Custom pieces made for one place", category: "Custom installations" },
+  { name: "Paintings on demand", detail: "Oil, acrylic, neon and more, on different surfaces", about: "custom paintings" },
+  { name: "Murals", detail: "Architectural walls and commercial spaces", about: "wall murals" },
+  { name: "3D relief", detail: "Work that stands out from the wall", about: "3D relief work" },
+  { name: "Sculpture", detail: "POP, fibre and thermocol", about: "sculptures" },
+  { name: "Installations", detail: "Custom pieces made for one place", about: "custom installations" },
 ];
 
 /** Featured on the homepage, by artwork id. Column spans are out of 12. */
@@ -68,16 +68,16 @@ export default function Home() {
         <ul className="mt-16 border-t border-seam md:mt-24">
           {practice.map((d) => (
             <li key={d.name} className="border-b border-seam">
-              <Link
-                href={`/commission?category=${encodeURIComponent(d.category)}`}
+              <EnquireLink
+                about={d.about}
                 className="group grid items-baseline gap-x-8 gap-y-1 py-6 md:grid-cols-[1.2fr_1fr_auto] md:py-8"
               >
                 <span className="font-serif text-3xl transition-[color,translate] duration-500 ease-heavy group-hover:translate-x-3 group-hover:text-copper md:text-5xl">
                   {d.name}
                 </span>
                 <span className="text-stone">{d.detail}</span>
-                <span className="link mt-2 justify-self-start md:mt-0">Commission</span>
-              </Link>
+                <span className="link mt-2 justify-self-start md:mt-0">Enquire on WhatsApp</span>
+              </EnquireLink>
             </li>
           ))}
         </ul>
@@ -92,7 +92,7 @@ export default function Home() {
             I am a professional artist working across India. I make canvas paintings, wall art, murals, 3D relief and
             sculpture, each one created on demand.
           </p>
-          <Link href="/commission" className="btn mt-9 border-obsidian bg-obsidian text-ivory">Commission a work</Link>
+          <EnquireLink className="btn mt-9 border-obsidian bg-obsidian text-ivory" />
         </div>
       </section>
 
@@ -117,7 +117,7 @@ export default function Home() {
         <p className="mt-6 max-w-lg text-lg text-stone">
           A home, a lobby, a facade or a single canvas. Share the place and the size, and start the conversation.
         </p>
-        <Link href="/commission" className="btn btn-solid mt-9">Start a commission</Link>
+        <EnquireLink className="btn btn-solid mt-9" />
       </section>
     </>
   );

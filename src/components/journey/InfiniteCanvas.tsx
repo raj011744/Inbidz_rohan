@@ -3,6 +3,7 @@
 import gsap from "gsap";
 import dynamic from "next/dynamic";
 import Link from "next/link";
+import { EnquireLink } from "../EnquireLink";
 import { useCallback, useEffect, useRef, type ReactNode } from "react";
 import { wallArt } from "@/data/artworks";
 import { glideScroll } from "@/lib/glide";
@@ -117,7 +118,7 @@ export function InfiniteCanvas() {
           <p className="mt-3 font-title text-[clamp(0.95rem,2vw,1.35rem)] text-copper">Art Beyond Dimensions</p>
           <div className="mt-7 flex flex-wrap justify-center gap-3">
             <Link href="/gallery" className="btn btn-solid">Enter the gallery</Link>
-            <Link href="/commission" className="btn bg-obsidian/70">Commission a work</Link>
+            <EnquireLink className="btn bg-obsidian/70" />
             {showDesigner && <Link href="/design" className="btn bg-obsidian/70">Design your canvas</Link>}
           </div>
         </div>

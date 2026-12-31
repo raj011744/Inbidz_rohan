@@ -30,7 +30,6 @@
   .btn-solid { @apply border-ivory bg-ivory text-obsidian; }
   .btn-solid:hover:not(:disabled) { @apply border-copper bg-copper text-obsidian; }
   .link { @apply underline decoration-copper decoration-1 underline-offset-[6px] transition-colors hover:text-copper; }
-  .field { @apply w-full border border-seam bg-basalt px-4 py-3 text-ivory transition-colors placeholder:text-stone hover:border-stone aria-[invalid=true]:border-copper; }
   .seg { @apply min-h-11 flex-1 border disabled:opacity-40 border-seam px-3 py-2 text-[0.95rem] leading-tight text-stone transition-colors hover:text-ivory aria-pressed:border-ivory aria-pressed:bg-ivory aria-pressed:text-obsidian; }
 }
 

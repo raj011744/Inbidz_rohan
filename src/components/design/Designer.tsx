@@ -1,10 +1,9 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { useRouter } from "next/navigation";
 import { useEffect, useRef } from "react";
 import { useLightTier, useWebGL } from "@/lib/env3d";
-import { useHandoff } from "@/lib/handoff";
+import { enquiryUrl } from "@/lib/enquiry";
 import { Controls } from "./Controls";
 import type { SceneApi } from "./DesignScene";
 import { Elevation } from "./Elevation";
@@ -48,7 +47,6 @@ function Start({ onPick }: { onPick: (s: Space) => void }) {
 export function Designer() {
   const webgl = useWebGL();
   const light = useLightTier();
-  const router = useRouter();
   const api = useRef<SceneApi | null>(null);
   const space = useDesign((s) => s.space);
   const { set, setWall, reset } = useDesign.getState();
@@ -75,10 +73,7 @@ export function Designer() {
     a.download = "design-your-canvas.jpg";
     a.click();
   };
-  const enquire = () => {
-    useHandoff.getState().set({ ...describe(useDesign.getState()), preview: api.current?.capture() ?? null });
-    router.push("/commission");
-  };
+  const enquire = () => window.open(enquiryUrl("this design with work", describe(useDesign.getState())), "_blank", "noopener,noreferrer");
 
   return (
     <div className="pt-16 lg:grid lg:h-svh lg:grid-cols-[minmax(0,1fr)_25rem]">

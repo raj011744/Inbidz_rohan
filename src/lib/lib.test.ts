@@ -4,29 +4,8 @@ import { blend, showing, stopFor } from "../components/gallery/stops.ts";
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { coverCrop } from "./crop.ts";
-import { parseEnquiry, validateEnquiry, artworkUrl, whatsappUrl, type Enquiry } from "./enquiry.ts";
+import { enquiryUrl } from "./enquiry.ts";
 import { fromUnit, toUnit } from "./units.ts";
-
-const valid: Enquiry = {
-  name: "Test", phone: "+91 98765 43210", email: "t@example.com", city: "Delhi", category: "Wall murals",
-  dimensions: "4 × 3 m", medium: "Acrylic", description: "A mural for a lobby wall.", references: "", design: "",
-};
-
-test("valid enquiry passes, and missing or junk input is rejected", () => {
-  assert.deepEqual(validateEnquiry(valid), {});
-  const e = validateEnquiry(parseEnquiry({ name: 5, email: "nope", category: "Tattoos" }));
-  assert.deepEqual(Object.keys(e).sort(), ["category", "city", "description", "email", "name", "phone"]);
-  assert.ok(validateEnquiry(parseEnquiry(null)).name);
-});
-
-test("the WhatsApp link carries every answer to the Inbidz number", () => {
-  const url = new URL(whatsappUrl({ ...valid, description: "Lobby & café, 50% teal\nसाथ में" , design: "Wall: 5 × 3 m" }));
-  assert.equal(url.origin + url.pathname, "https://wa.me/918376060537");
-  const text = url.searchParams.get("text")!;
-  for (const part of ["Name: Test", "+91 98765 43210", "t@example.com", "Delhi", "Wall murals", "4 × 3 m", "Acrylic", "Lobby & café, 50% teal\nसाथ में", "Wall: 5 × 3 m"])
-    assert.ok(text.includes(part), part);
-  assert.ok(!text.includes("Reference links"));
-});
 
 test("crop never stretches the image", () => {
   for (const [aspect, w, h, zoom] of [[2, 1, 1, 1], [0.5, 4, 1, 1], [1.5, 3, 2, 2.5]]) {
@@ -51,9 +30,10 @@ test("the gallery wall is exactly each work's size at its stop, and nothing is l
   });
 });
 
-test("each artwork's Enquire link opens the Inbidz chat with its name and size", () => {
-  const url = new URL(artworkUrl("Lion", `Mural, ${sizeText({ widthM: 1.8, heightM: 2.4 })}`));
-  assert.equal(url.pathname, "/918376060537");
+test("Enquire links open the Inbidz chat with a default message, naming the artwork and its size", () => {
+  const url = new URL(enquiryUrl('"Lion"', `Mural, ${sizeText({ widthM: 1.8, heightM: 2.4 })}`));
+  assert.equal(url.origin + url.pathname, "https://wa.me/918376060537");
+  assert.equal(new URL(enquiryUrl()).searchParams.get("text"), "Hello Inbidz, I'd like to enquire about a commission by Rohan Sharma.");
   assert.match(url.searchParams.get("text")!, /"Lion" by Rohan Sharma\.\nMural, Approx\. 1\.8 × 2\.4 m/);
   assert.equal(sizeText({ widthM: 0.4, heightM: 0.46, measured: true }), "40 × 46 cm");
 });
